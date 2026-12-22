@@ -1,6 +1,10 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>snowpile demo</title>
+<title>snowpile: JavaScript snow effect that piles up on your UI</title>
+<meta name="description" content="Free JavaScript snow effect: snow falls, piles up on your UI and turns into snowballs. One file, no dependencies.">
+<meta property="og:title" content="snowpile">
+<meta property="og:description" content="Free JavaScript snow effect: snow falls, piles up on your UI and turns into snowballs. One file, no dependencies.">
+<meta property="og:url" content="https://jayasurya-jk.github.io/snowpile/">
 <style>
 body{margin:0;height:100vh;height:100dvh;background:#1f1e1d;color:#eee;font:16px/1.6 system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden;touch-action:none}
 main{flex:1;min-height:0;width:100%;max-width:640px;margin:0 auto;padding:32px 16px 16px;box-sizing:border-box;display:flex;flex-direction:column;gap:28px}
@@ -12,7 +16,7 @@ button{background:#d97757;border:0;border-radius:10px;color:#111;font:inherit;pa
 </style></head><body>
 <main><div id="log">
 <div class="me" data-snow>Can you show me the snow?</div>
-<div>Wait a few seconds for snow to settle, then sweep your mouse (or finger) along the top of the message box.</div>
+<div><a href="https://github.com/Jayasurya-JK/snowpile" style="color:#d97757">Get the code on GitHub</a><br>Wait a few seconds for snow to settle, then sweep your mouse (or finger) along the top of the message box.</div>
 </div>
 <form data-snow><input id="msg" autocomplete="off" placeholder="Type a message..." aria-label="Message"><button>Send</button></form>
 <button id="go" hidden>Start snow (your system has reduced motion on)</button></main>

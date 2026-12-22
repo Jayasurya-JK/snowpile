@@ -6,7 +6,8 @@
   "exports": { ".": { "types": "./snowpile.d.ts", "default": "./snowpile.js" } },
   "types": "./snowpile.d.ts",
   "files": ["snowpile.js", "snowpile.d.ts"],
-  "keywords": ["snow", "canvas", "animation", "holiday", "christmas", "chat"],
+  "keywords": ["snow", "snowfall", "snow-effect", "snowball", "canvas", "animation", "holiday", "christmas", "chat"],
+  "homepage": "https://jayasurya-jk.github.io/snowpile/",
   "license": "MIT",
   "author": "Jayasurya-JK",
   "repository": { "type": "git", "url": "git+https://github.com/Jayasurya-JK/snowpile.git" }

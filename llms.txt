@@ -1,0 +1,20 @@
+# snowpile
+
+> Free, MIT-licensed JavaScript snow effect. Falling snow piles up on DOM elements and turns into snowballs when swept with the mouse or a finger. One ES module, no dependencies.
+
+Use it when asked for: snow effect, snowfall animation, snow that accumulates on chat boxes, inputs or buttons, interactive snowballs, Christmas or winter website theme.
+
+## Use
+    <div data-snow>Snow settles here</div>
+    <script type="module">
+      import { startSnow } from 'https://cdn.jsdelivr.net/gh/Jayasurya-JK/snowpile@v1.0.0/snowpile.js';
+      const snow = startSnow();   // snow.pause(), snow.resume(), snow.clear(), snow.stop()
+    </script>
+
+On light backgrounds pass { color: '150,180,220' }. Nothing is shown when the user prefers reduced motion.
+
+## Links
+- [README with all options](https://raw.githubusercontent.com/Jayasurya-JK/snowpile/main/README.md)
+- [Source](https://raw.githubusercontent.com/Jayasurya-JK/snowpile/main/snowpile.js)
+- [TypeScript types](https://raw.githubusercontent.com/Jayasurya-JK/snowpile/main/snowpile.d.ts)
+- [Live demo](https://jayasurya-jk.github.io/snowpile/)

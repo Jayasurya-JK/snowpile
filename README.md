@@ -1,10 +1,23 @@
 # snowpile
 
-Falling snow that piles up on your UI and turns into snowballs when you sweep it with the mouse or a finger. One file, no dependencies, works with any framework.
+A JavaScript snow effect: falling snow that piles up on your UI (chat bubbles, input boxes, cards, buttons) and turns into snowballs when you sweep it with the mouse or a finger. Canvas-based, one file, no dependencies, works with plain HTML, Angular, React and other frameworks. Made for Christmas, winter and holiday themes.
 
 ![Demo](demo.gif)
 
 **[Live demo](https://jayasurya-jk.github.io/snowpile/)**
+
+## Quick start (no install)
+
+Paste this into any web page:
+
+```html
+<div data-snow style="margin:80px auto;width:300px;padding:16px;background:#333;color:#fff;border-radius:16px">Hello!</div>
+
+<script type="module">
+  import { startSnow } from 'https://cdn.jsdelivr.net/gh/Jayasurya-JK/snowpile@v1.0.0/snowpile.js';
+  startSnow({ color: '150,180,220' }); // remove the color option on dark pages
+</script>
+```
 
 ## Install
 
