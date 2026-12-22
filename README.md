@@ -45,7 +45,7 @@ startSnow({ count: 40, maxDepth: 6 });
 | `count` | `70` | Number of falling flakes |
 | `speed` | `0.8` | Fall speed multiplier |
 | `color` | `'245,248,255'` | RGB values. Use `'150,180,220'` on light backgrounds |
-| `maxDepth` | `9` | Maximum pile height in px |
+| `maxDepth` | `11` | Maximum pile height in px |
 | `pileRate` | `1` | How fast piles build up |
 | `snowballs` | `true` | Pointer turns piles into snowballs |
 | `zIndex` | `9999` | z-index of the snow canvas |

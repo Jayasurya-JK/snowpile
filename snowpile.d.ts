@@ -9,7 +9,7 @@ export interface SnowOptions {
   speed?: number;
   /** RGB values, for example '150,180,220'. Default: '245,248,255'. */
   color?: string;
-  /** Maximum pile height in px. Default: 9. */
+  /** Maximum pile height in px. Default: 11. */
   maxDepth?: number;
   /** How fast piles build up. Default: 1. */
   pileRate?: number;
