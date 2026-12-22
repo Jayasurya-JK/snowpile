@@ -1,0 +1,13 @@
+{
+  "name": "snowpile",
+  "version": "1.0.0",
+  "description": "Falling snow that piles up on your UI and turns into snowballs. No dependencies.",
+  "type": "module",
+  "exports": { ".": { "types": "./snowpile.d.ts", "default": "./snowpile.js" } },
+  "types": "./snowpile.d.ts",
+  "files": ["snowpile.js", "snowpile.d.ts"],
+  "keywords": ["snow", "canvas", "animation", "holiday", "christmas", "chat"],
+  "license": "MIT",
+  "author": "Jayasurya-JK",
+  "repository": { "type": "git", "url": "git+https://github.com/Jayasurya-JK/snowpile.git" }
+}
