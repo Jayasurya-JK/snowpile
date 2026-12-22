@@ -14,7 +14,7 @@ Paste this into any web page:
 <div data-snow style="margin:80px auto;width:300px;padding:16px;background:#333;color:#fff;border-radius:16px">Hello!</div>
 
 <script type="module">
-  import { startSnow } from 'https://cdn.jsdelivr.net/gh/Jayasurya-JK/snowpile@v1.0.0/snowpile.js';
+  import { startSnow } from 'https://cdn.jsdelivr.net/gh/Jayasurya-JK/snowpile@cb90a6957063db2538b2f85af93885ddd660dc78/snowpile.js';
   startSnow({ color: '150,180,220' }); // remove the color option on dark pages
 </script>
 ```
