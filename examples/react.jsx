@@ -10,7 +10,7 @@ export default function Chat() {
   return (
     <>
       <div data-snow>Hello!</div>
-      <input data-snow placeholder="Type a message" />
+      <input data-snow data-snowman placeholder="Type a message" />
     </>
   );
 }

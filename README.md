@@ -45,6 +45,21 @@ Module scripts need a web server; they don't load from a `file://` page.
 
 Framework examples: [Angular](examples/angular.component.ts), [React](examples/react.jsx).
 
+## Snowman
+
+Add `data-snowman` next to `data-snow` to stand a snowman on that element. It waddles towards the pointer, its eyes follow, and hovering it shows a × to close it.
+
+```html
+<form data-snow data-snowman>...</form>
+```
+
+To remember that a user closed it, listen for the event:
+
+```js
+document.body.addEventListener('snowman-close', () => localStorage.setItem('noSnowman', '1'));
+startSnow({ snowman: localStorage.getItem('noSnowman') ? false : '[data-snowman]' });
+```
+
 ## Options
 
 ```js
@@ -57,10 +72,11 @@ startSnow({ count: 40, maxDepth: 6 });
 | `surfaces` | `'[data-snow]'` | CSS selector for elements that collect snow |
 | `count` | `70` | Number of falling flakes |
 | `speed` | `0.8` | Fall speed multiplier |
-| `color` | `'245,248,255'` | RGB values. Use `'150,180,220'` on light backgrounds |
+| `color` | `'234,234,232'` | RGB values. Use `'150,180,220'` on light backgrounds |
 | `maxDepth` | `11` | Maximum pile height in px |
 | `pileRate` | `1` | How fast piles build up |
 | `snowballs` | `true` | Pointer turns piles into snowballs |
+| `snowman` | `'[data-snowman]'` | Surface the snowman stands on. `false` for none |
 | `zIndex` | `9999` | z-index of the snow canvas |
 | `respectReducedMotion` | `true` | Show nothing if the user prefers reduced motion |
 
@@ -71,6 +87,7 @@ snow.pause();   // freeze
 snow.resume();  // continue
 snow.clear();   // remove piled snow
 snow.stop();    // remove everything
+snow.showSnowman(); // bring back a closed snowman
 ```
 
 ## Good to know

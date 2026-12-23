@@ -6,7 +6,7 @@ import { startSnow, SnowController } from 'snowpile';
   standalone: true,
   template: `
     <div class="message" data-snow>Hello!</div>
-    <input data-snow placeholder="Type a message" />
+    <input data-snow data-snowman placeholder="Type a message" />
   `,
 })
 export class ChatComponent implements AfterViewInit, OnDestroy {

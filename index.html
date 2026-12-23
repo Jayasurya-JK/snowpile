@@ -8,7 +8,7 @@
 <style>
 body{margin:0;height:100vh;height:100dvh;background:#1f1e1d;color:#eee;font:16px/1.6 system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden;touch-action:none}
 main{flex:1;min-height:0;width:100%;max-width:640px;margin:0 auto;padding:32px 16px 16px;box-sizing:border-box;display:flex;flex-direction:column;gap:28px}
-#log{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:30px;padding-top:24px}
+#log{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:30px;padding-top:24px;padding-bottom:44px}
 .me{align-self:flex-end;background:#0f0f0e;border-radius:14px;padding:10px 16px;max-width:80%;overflow-wrap:anywhere}
 form{display:flex;gap:8px;border:1px solid #666;border-radius:18px;padding:10px;background:#2a2927}
 input{flex:1;min-width:0;background:none;border:0;color:inherit;font:inherit;outline:0;padding:6px}
@@ -18,7 +18,7 @@ button{background:#d97757;border:0;border-radius:10px;color:#111;font:inherit;pa
 <div class="me" data-snow>Can you show me the snow?</div>
 <div><a href="https://github.com/Jayasurya-JK/snowpile" style="color:#d97757">Get the code on GitHub</a><br>Wait a few seconds for snow to settle, then sweep your mouse (or finger) along the top of the message box.</div>
 </div>
-<form data-snow><input id="msg" autocomplete="off" placeholder="Type a message..." aria-label="Message"><button>Send</button></form>
+<form data-snow data-snowman><input id="msg" autocomplete="off" placeholder="Type a message..." aria-label="Message"><button>Send</button></form>
 <button id="go" hidden>Start snow (your system has reduced motion on)</button></main>
 <script type="module">
 import { startSnow } from './snowpile.js';

@@ -7,7 +7,7 @@ export interface SnowOptions {
   count?: number;
   /** Fall speed multiplier. Default: 0.8. */
   speed?: number;
-  /** RGB values, for example '150,180,220'. Default: '245,248,255'. */
+  /** RGB values, for example '150,180,220'. Default: '234,234,232'. */
   color?: string;
   /** Maximum pile height in px. Default: 11. */
   maxDepth?: number;
@@ -15,6 +15,8 @@ export interface SnowOptions {
   pileRate?: number;
   /** Let the pointer turn piles into snowballs. Default: true. */
   snowballs?: boolean;
+  /** CSS selector of the surface the snowman stands on, or false for none. Default: '[data-snowman]'. */
+  snowman?: string | false;
   /** z-index of the snow canvas. Default: 9999. */
   zIndex?: number;
   /** Show nothing if the user prefers reduced motion. Default: true. */
@@ -26,6 +28,8 @@ export interface SnowController {
   clear(): void;
   pause(): void;
   resume(): void;
+  /** Bring back a snowman the user closed. */
+  showSnowman(): void;
 }
 
 export function startSnow(options?: SnowOptions): SnowController;
