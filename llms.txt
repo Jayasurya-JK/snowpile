@@ -7,7 +7,7 @@ Use it when asked for: snow effect, snowfall animation, snowman on an input box,
 ## Use
     <div data-snow data-snowman>Snow settles here, with a snowman</div>
     <script type="module">
-      import { startSnow } from 'https://cdn.jsdelivr.net/gh/Jayasurya-JK/snowpile@aed7385e2583b60093b48218b75f6432b576bd47/snowpile.js';
+      import { startSnow } from 'https://cdn.jsdelivr.net/gh/Jayasurya-JK/snowpile@b9a7dee62405c090e8623bde0e705d3183f8b9b1/snowpile.js';
       const snow = startSnow();   // snow.pause(), snow.resume(), snow.clear(), snow.stop()
     </script>
 
