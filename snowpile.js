@@ -149,7 +149,7 @@ export function startSnow(options = {}) {
 
   // The snowman stands on the element that matches the `snowman` selector
   const MAN_W = 56, MAN_H = 72;
-  let man = null, dismissed = false, manX = null, manY = null, pointerX = null, hovering = false;
+  let man = null, dismissed = false, pointerX = null, pointerY = null, lookX = 0, lookY = 0;
 
   function createSnowman() {
     const box = document.createElement('div');
@@ -161,12 +161,16 @@ export function startSnow(options = {}) {
       <svg viewBox="0 0 56 72" width="56" height="72" aria-hidden="true" style="display:block;overflow:visible;transform-origin:50% 100%">
         <path d="M13 43 2 34M6 37l-1-6M43 43l11-9M50 37l1-6" stroke="#8a6a52" stroke-width="2" stroke-linecap="round" fill="none"/>
         <circle cx="28" cy="54" r="18" fill="rgb(${color})"/>
+        <g data-head>
         <circle cx="28" cy="28" r="12.5" fill="rgb(${color})"/>
         <path d="M16.5 21q1.5-13 11.500-13t11.500 13z" fill="#3f6fb5"/>
         <rect x="15" y="18.500" width="26" height="5" rx="2.500" fill="#5b8bd0"/>
         <circle cx="28" cy="7" r="3.500" fill="#fff"/>
+        <g data-face>
         <g data-eyes fill="#23252b"><circle cx="23.500" cy="28" r="1.700"/><circle cx="32.500" cy="28" r="1.700"/></g>
-        <path d="M28 31.500l10 2.500-10 1.800z" fill="#e8892b"/>
+        <path data-nose d="M28 31.500l10 2.500-10 1.800z" fill="#e8892b"/>
+        </g>
+        </g>
         <path d="M17 37q11 6 22 0l1 5q-12 7-24 0z" fill="#2f8f6b"/>
         <path d="M21 42l-3 14 6 1 2-13z" fill="#2f8f6b"/>
         <circle cx="30" cy="51" r="1.800" fill="#23252b"/><circle cx="30" cy="59" r="1.800" fill="#23252b"/>
@@ -180,7 +184,7 @@ export function startSnow(options = {}) {
       font: '16px/22px system-ui,sans-serif', cursor: 'pointer', opacity: '0',
       boxShadow: '0 0 0 1px rgba(255,255,255,0.35)',
     });
-    const show = (on) => { hovering = on; close.style.opacity = on ? '1' : '0'; };
+    const show = (on) => { close.style.opacity = on ? '1' : '0'; };
     box.addEventListener('pointerenter', () => show(true));
     box.addEventListener('pointerleave', () => show(false));
     box.addEventListener('pointerdown', () => show(true)); // touch screens
@@ -198,37 +202,37 @@ export function startSnow(options = {}) {
     return !dismissed && snowman ? ledges.find((l) => l.el.matches(snowman)) : undefined;
   }
 
-  function moveSnowman(dt) {
+  function placeSnowman(dt) {
     const l = snowmanLedge();
     if (!l) { if (man) man.style.display = 'none'; return; }
     if (!man) man = createSnowman();
-    const min = MAN_W / 2, max = Math.max(min, l.width - MAN_W / 2);
-    if (manX === null) manX = min + (max - min) * 0.82;
-    // Slide towards the pointer, but hold still once it is close enough to click
-    let step = 0;
-    if (!hovering && pointerX !== null) {
-      const gap = Math.max(min, Math.min(max, pointerX - l.x)) - manX;
-      if (Math.abs(gap) > 40) step = Math.sign(gap) * Math.min(Math.abs(gap) - 40, 70 * dt);
-    }
-    manX = Math.max(min, Math.min(max, manX + step));
-    const i = Math.min(l.depth.length - 1, Math.floor(manX / STEP));
-    const left = l.x + manX - MAN_W / 2;
-    const top = l.y + l.drop[i] - l.depth[i] * 0.6 - MAN_H + 3;
-    // Ease up and down with the snow, and hold perfectly still while hovered
-    manY = manY === null || Math.abs(top - manY) > 40 ? top : manY + (top - manY) * Math.min(1, dt * 4);
+    const half = MAN_W / 2;
+    const at = half + Math.max(0, l.width - MAN_W) * 0.82; // fixed spot near the right end
+    const i = Math.min(l.depth.length - 1, Math.floor(at / STEP));
+    const left = l.x + at - half, top = l.y + l.drop[i] - MAN_H - 1;
     man.style.display = 'block';
-    if (!hovering) man.style.transform = `translate(${Math.round(left)}px, ${Math.round(manY)}px)`;
-    const svg = man.firstElementChild;
-    svg.style.transform = step ? `rotate(${Math.sin(performance.now() / 90) * 5}deg)` : ''; // waddle
-    const look = pointerX === null ? 0 : Math.max(-2, Math.min(2, (pointerX - l.x - manX) / 40));
-    svg.querySelector('[data-eyes]').setAttribute('transform', `translate(${look} 0)`);
+    man.style.transform = `translate(${Math.round(left)}px, ${Math.round(top)}px)`;
+
+    // Where the pointer is, seen from the head: -1 to 1 on each axis
+    const clamp = (v) => Math.max(-1, Math.min(1, v));
+    const toX = pointerX === null ? 0 : clamp((pointerX - l.x - at) / 160);
+    const toY = pointerY === null ? 0 : clamp((pointerY - top - 28) / 160);
+    const ease = Math.min(1, dt * 8);
+    lookX += (toX - lookX) * ease;
+    lookY += (toY - lookY) * ease;
+    const set = (name, value) => man.querySelector(name).setAttribute('transform', value);
+    set('[data-head]', `rotate(${lookX * 9} 28 40)`);
+    set('[data-face]', `translate(${lookX * 4} ${lookY * 2})`);
+    set('[data-eyes]', `translate(${lookX * 1.5} ${lookY})`);
+    // The carrot points to the side the snowman is facing
+    set('[data-nose]', `translate(28 0) scale(${lookX < -0.08 ? -1 : 1} 1) translate(-28 0)`);
   }
 
   let px = null, py = null, lastMove = 0;
   function onMove(e) {
     const origin = canvas.getBoundingClientRect();
     const x = e.clientX - origin.left, y = e.clientY - origin.top;
-    pointerX = x;
+    pointerX = x; pointerY = y;
     const vx = px === null ? 0 : x - px;
     let scooped = 0;
     for (const l of snowballs ? ledges : []) {
@@ -340,7 +344,7 @@ export function startSnow(options = {}) {
       drawPile(l);
     }
 
-    moveSnowman(dt);
+    placeSnowman(dt);
     if (ball) ballShape(ball);
     for (let k = balls.length - 1; k >= 0; k--) {
       const b = balls[k], before = b.y + b.r;

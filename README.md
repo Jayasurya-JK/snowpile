@@ -47,7 +47,7 @@ Framework examples: [Angular](examples/angular.component.ts), [React](examples/r
 
 ## Snowman
 
-Add `data-snowman` next to `data-snow` to stand a snowman on that element. It waddles towards the pointer, its eyes follow, and hovering it shows a × to close it.
+Add `data-snowman` next to `data-snow` to stand a snowman on that element. It stays in place while its head and eyes follow the pointer, and hovering it shows a × to close it.
 
 ```html
 <form data-snow data-snowman>...</form>
